@@ -1,8 +1,10 @@
-function renderBooks(filter) {
+async function renderBooks(filter) {
   const booksWrapper = document.querySelector(".books");
 
-   const books = getBooks();
-
+  document.body.classList =+ ' books__loading' 
+  const books = await getBooks();
+  document.body.classList.remove('books__loading')
+   
   if (filter === 'LOW_TO_HIGH') {
     books.sort((a, b) => (a.salePrice || a.originalPrice) - (b.salePrice ||b.originalPrice));
   } else if (filter === 'HIGH_TO_LOW') {
@@ -45,7 +47,7 @@ function priceHTML(originalPrice, salePrice) {
 function ratingsHTML(rating) {
   let ratingHTML = "";
   for (let i = 0; i < Math.floor(4.1); ++i) {
-    ratingHTML += '<i class="fas fa-star"></i>\n'
+    ratingHTML += '<i class="fas fa-star"></i>\n';
   }
   if (!Number.isInteger(rating)) {
    ratingHTML += '<i class="fas fa-star-half-alt"></i>';
@@ -60,11 +62,14 @@ function filterBooks(event) {
 setTimeout(() => {
   renderBooks();
 });
+
+
 // FAKE DATA
 function getBooks() {
-  new promise ((resolve, reject) => {
+ return new Promise ((resolve) => {
     setTimeout(() => {
-      resolve([ {
+      resolve([ 
+        {
           id: 1,
           title: "Crack the Coding Interview",
           url: "assets/crack the coding interview.png",
@@ -152,9 +157,9 @@ function getBooks() {
           salePrice: null,
           rating: 4.5,
         },
-      ]
-}]())
-    })
-  })
+      ]);
+    },1000);
+  });
+}
 
        
