@@ -62,8 +62,9 @@ setTimeout(() => {
 });
 // FAKE DATA
 function getBooks() {
-  return [
-        {
+  new promise ((resolve, reject) => {
+    setTimeout(() => {
+      resolve([ {
           id: 1,
           title: "Crack the Coding Interview",
           url: "assets/crack the coding interview.png",
@@ -152,4 +153,8 @@ function getBooks() {
           rating: 4.5,
         },
       ]
-}
+}]())
+    })
+  })
+
+       
